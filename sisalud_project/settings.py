@@ -126,4 +126,4 @@ STATICFILES_DIRS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # --- URL para la página de Login ---
 # Le dice a @login_required a dónde redirigir al usuario.
-LOGIN_URL = '/admin/login/'
+LOGIN_URL = 'login'

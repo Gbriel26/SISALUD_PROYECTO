@@ -11,4 +11,5 @@ urlpatterns = [
     path('reporte/programadas/', views.reporte_programadas, name='reporte_programadas'),
     
     path('logout/', views.logout_view, name='logout'), 
+    path('login/', views.login_view, name='login'),
 ]

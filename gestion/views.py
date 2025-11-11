@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect
 from .models import Cita
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
+from django.contrib.auth import login, authenticate
+from django.contrib.auth.forms import AuthenticationForm
 
 # --- Vista 1 (La que ya tenías) ---
 @login_required 
@@ -46,7 +48,7 @@ def logout_view(request):
     """
     logout(request)
     # 'dashboard' es el 'name' que le dimos a nuestra URL de inicio en urls.py
-    return redirect('dashboard')
+    return redirect('login')
 
 # --- VISTA 4: Reporte de Citas Programadas ---
 
@@ -70,3 +72,31 @@ def reporte_programadas(request):
     
     # 3. La Respuesta: Renderizamos una NUEVA plantilla HTML
     return render(request, 'gestion/reporte_programadas.html', context)
+
+# --- VISTA 5: Login de Usuario General ---
+
+def login_view(request):
+    """
+    Muestra y procesa nuestro propio formulario de login.
+    """
+    # Si el usuario ya está logueado, lo mandamos al dashboard
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+            password = form.cleaned_data.get('password')
+            user = authenticate(username=username, password=password)
+            if user is not None:
+                login(request, user)
+                return redirect('dashboard')
+
+    # Si es un GET o el formulario no es válido
+    form = AuthenticationForm()
+    context = {
+        'form': form,
+        'titulo_pagina': 'Iniciar Sesión'
+    }
+    return render(request, 'gestion/login.html', context)

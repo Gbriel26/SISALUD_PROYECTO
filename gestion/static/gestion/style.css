@@ -1,0 +1,12 @@
+body {
+    background-color: #f4f7f6;
+    font-family: 'Arial', sans-serif;
+.bg-primary {
+    background-color: #006a4e !important;
+}
+
+
+.bg-secondary {
+    background-color: #1f78b4 !important;
+}
+}
